@@ -1,0 +1,3 @@
+1M5ps7z9cSIrJ9vNSHNUcqpOfE16JXRI2
+# Identyfikator mapy Google My Maps "Ursus - Tu było, tu będzie".
+# Zmiana tego pliku uruchamia ponowne pobranie eksportu KML.

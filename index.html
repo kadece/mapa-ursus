@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ursus – tu było, tu będzie · Bezpieczny i Zielony Ursus</title>
+  <meta name="description" content="Mapa inwestycji w dzielnicy Ursus: istniejące, budowane i planowane osiedla, usługi, drogi, zieleń i miejsca historyczne.">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside id="panel" aria-label="Warstwy i filtry">
+    <header class="naglowek">
+      <h1>Ursus – tu było, tu będzie</h1>
+      <p class="autor">Bezpieczny i Zielony Ursus</p>
+      <button id="zamknij-panel" class="tylko-mobile" aria-label="Zamknij panel">×</button>
+    </header>
+
+    <div class="sekcja">
+      <input id="szukaj" type="search" placeholder="Szukaj obiektu…" autocomplete="off">
+      <ul id="wyniki" class="wyniki" hidden></ul>
+    </div>
+
+    <div class="sekcja">
+      <h2>Etap</h2>
+      <div id="etapy" class="etapy"></div>
+    </div>
+
+    <div class="sekcja sekcja-warstwy">
+      <h2>Warstwy <button id="wszystkie" class="link-przycisk" type="button">pokaż wszystkie</button></h2>
+      <div id="warstwy"></div>
+    </div>
+
+    <div class="sekcja">
+      <h2>Działki ewidencyjne</h2>
+      <label class="przelacznik"><input type="checkbox" id="dzialki-wl"> Granice i numery działek</label>
+      <p class="pomoc">Widoczne od przybliżenia ulicy. Kliknij w wolne miejsce mapy, żeby sprawdzić numer działki.</p>
+      <form id="szukaj-dzialki" class="szukaj-dzialki">
+        <input id="dzialka-pole" type="text" placeholder="np. 2-11-06 15" aria-label="Obręb i numer działki">
+        <button type="submit">Znajdź</button>
+      </form>
+      <p id="dzialka-komunikat" class="pomoc" hidden></p>
+    </div>
+
+    <div class="sekcja">
+      <h2>Podkład</h2>
+      <div id="podklady" class="podklady"></div>
+    </div>
+
+    <footer class="stopka">
+      Dane obiektów: Bezpieczny i Zielony Ursus. Działki: GUGiK (KIEG, ULDK).
+      Podkład: © autorzy OpenStreetMap, CARTO, GUGiK.
+      <span id="aktualizacja"></span>
+    </footer>
+  </aside>
+
+  <button id="otworz-panel" class="tylko-mobile" aria-label="Pokaż warstwy">☰ Warstwy</button>
+  <main id="mapa" aria-label="Mapa"></main>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

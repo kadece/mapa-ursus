@@ -1,0 +1,31 @@
+# Pobiera aktualny eksport KML z mapy Google My Maps i zapisuje go w repo.
+# Uruchamiany ręcznie (Actions → "Pobierz KML z Google" → Run workflow)
+# albo przez zmianę pliku dane-zrodlowe/pobierz.txt.
+name: Pobierz KML z Google
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - dane-zrodlowe/pobierz.txt
+
+permissions:
+  contents: write
+
+jobs:
+  pobierz:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pobierz KML
+        run: |
+          MID=$(grep -oE '^[A-Za-z0-9_-]{20,}' dane-zrodlowe/pobierz.txt | head -1)
+          curl -fsSL "https://www.google.com/maps/d/kml?mid=${MID}&forcekml=1" -o dane-zrodlowe/mapa-google.kml
+          ls -la dane-zrodlowe
+      - name: Zapisz zmiany
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add dane-zrodlowe/mapa-google.kml
+          git diff --cached --quiet || git commit -m "Eksport KML z Google My Maps"
+          git push
