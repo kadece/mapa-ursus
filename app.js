@@ -29,9 +29,9 @@
   const podklady = {
     jasny: {
       nazwa: 'Jasny',
-      warstwa: L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-        maxZoom: 20, subdomains: 'abcd',
-        attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, © <a href="https://carto.com/attributions">CARTO</a>',
+      warstwa: L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19, className: 'podklad-jasny',
+        attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
       }),
     },
     osm: {
@@ -208,7 +208,6 @@
   // ---------- karta obiektu ----------
   function miniatura(url, rozmiar) {
     // Zdjęcia hostowane przez Google My Maps przyjmują parametr rozmiaru.
-    if (/mymaps\.usercontent\.google\.com/.test(url)) return url.replace(/\?fife=s\d+/, '') + '?fife=s' + rozmiar;
     return url;
   }
   function autolinki(t) {

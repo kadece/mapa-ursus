@@ -123,3 +123,6 @@ input[type="checkbox"] { accent-color: var(--zielen); margin: 0; }
   }
   #zamknij-panel { position: absolute; top: 8px; right: 10px; border: 0; background: none; color: #fff; font-size: 26px; line-height: 1; cursor: pointer; }
 }
+
+/* stonowany podkład OSM */
+.podklad-jasny { filter: grayscale(0.9) brightness(1.06) contrast(0.88); }

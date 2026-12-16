@@ -1,0 +1,1 @@
+Zmiana tego pliku uruchamia kopiowanie zdjęć z Google My Maps.
