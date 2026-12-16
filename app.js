@@ -207,7 +207,8 @@
 
   // ---------- karta obiektu ----------
   function miniatura(url, rozmiar) {
-    // Zdjęcia hostowane przez Google My Maps przyjmują parametr rozmiaru.
+    // Kopie zdjęć z Google My Maps leżą w zdjecia/, miniatury w zdjecia/male/.
+    if (rozmiar <= 480 && /^zdjecia\/[^/]+$/.test(url)) return url.replace('zdjecia/', 'zdjecia/male/');
     return url;
   }
   function autolinki(t) {
