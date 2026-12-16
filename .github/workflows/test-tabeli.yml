@@ -1,4 +1,4 @@
-# Jednorazowa próba skryptu tabeli na serwerach GitHuba (nic nie zmienia na mapie). Do usunięcia.
+# Jednorazowa próba skryptu tabeli (nic nie zmienia na mapie). Do usunięcia. v2
 name: Test tabeli
 on:
   push:
