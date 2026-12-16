@@ -1,0 +1,131 @@
+<?xml version='1.0' encoding="UTF-8" ?>
+<wfs:FeatureCollection
+   xmlns:ms="http://mapserver.gis.umn.edu/mapserver"
+   xmlns:gml="http://www.opengis.net/gml/3.2"
+   xmlns:wfs="http://www.opengis.net/wfs/2.0"
+   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+   xsi:schemaLocation="http://mapserver.gis.umn.edu/mapserver https://mapy.geoportal.gov.pl/wss/service/PZGIK/EGIB/WFS/UslugaZbiorcza?SERVICE=WFS&amp;VERSION=2.0.0&amp;REQUEST=DescribeFeatureType&amp;TYPENAME=ms:budynki&amp;OUTPUTFORMAT=application%2Fgml%2Bxml%3B%20version%3D3.2 http://www.opengis.net/wfs/2.0 http://schemas.opengis.net/wfs/2.0/wfs.xsd http://www.opengis.net/gml/3.2 http://schemas.opengis.net/gml/3.2.1/gml.xsd"
+   timeStamp="2026-12-16T09:02:32" numberMatched="unknown" numberReturned="5">
+      <wfs:boundedBy>
+      	<gml:Envelope srsName="urn:ogc:def:crs:EPSG::4326">
+      		<gml:lowerCorner>52.196507 20.870528</gml:lowerCorner>
+      		<gml:upperCorner>52.197600 20.872590</gml:upperCorner>
+      	</gml:Envelope>
+      </wfs:boundedBy>
+    <wfs:member>
+      <ms:budynki gml:id="budynki.146512_8.0907.201_BUD">
+        <gml:boundedBy>
+        	<gml:Envelope srsName="urn:ogc:def:crs:EPSG::4326">
+        		<gml:lowerCorner>52.197393 20.872198</gml:lowerCorner>
+        		<gml:upperCorner>52.197535 20.872324</gml:upperCorner>
+        	</gml:Envelope>
+        </gml:boundedBy>
+        <ms:geom>
+          <gml:Polygon gml:id="budynki.146512_8.0907.201_BUD.1" srsName="urn:ogc:def:crs:EPSG::4326">
+            <gml:exterior>
+              <gml:LinearRing>
+                <gml:posList srsDimension="2">52.197403 20.872324 52.197535 20.872270 52.197528 20.872198 52.197393 20.872251 52.197403 20.872324 </gml:posList>
+              </gml:LinearRing>
+            </gml:exterior>
+          </gml:Polygon>
+        </ms:geom>
+        <ms:ID_BUDYNKU>146512_8.0907.201_BUD</ms:ID_BUDYNKU>
+        <ms:RODZAJ>h</ms:RODZAJ>
+        <ms:KONDYGNACJE_NADZIEMNE>1</ms:KONDYGNACJE_NADZIEMNE>
+        <ms:KONDYGNACJE_PODZIEMNE></ms:KONDYGNACJE_PODZIEMNE>
+      </ms:budynki>
+    </wfs:member>
+    <wfs:member>
+      <ms:budynki gml:id="budynki.146512_8.0907.224_BUD">
+        <gml:boundedBy>
+        	<gml:Envelope srsName="urn:ogc:def:crs:EPSG::4326">
+        		<gml:lowerCorner>52.196712 20.870914</gml:lowerCorner>
+        		<gml:upperCorner>52.197600 20.872046</gml:upperCorner>
+        	</gml:Envelope>
+        </gml:boundedBy>
+        <ms:geom>
+          <gml:Polygon gml:id="budynki.146512_8.0907.224_BUD.1" srsName="urn:ogc:def:crs:EPSG::4326">
+            <gml:exterior>
+              <gml:LinearRing>
+                <gml:posList srsDimension="2">52.197115 20.870914 52.197092 20.870923 52.197112 20.871067 52.196988 20.871113 52.196969 20.870985 52.196712 20.871082 52.196743 20.871307 52.196868 20.871260 52.196887 20.871387 52.197143 20.871288 52.197213 20.871786 52.197104 20.871829 52.197099 20.871794 52.197065 20.871807 52.197077 20.871888 52.197051 20.871898 52.197072 20.872046 52.197244 20.871980 52.197240 20.871953 52.197272 20.871940 52.197281 20.872003 52.197375 20.871967 52.197356 20.871832 52.197334 20.871839 52.197317 20.871714 52.197234 20.871746 52.197201 20.871501 52.197324 20.871454 52.197343 20.871583 52.197600 20.871485 52.197568 20.871262 52.197442 20.871310 52.197424 20.871182 52.197169 20.871279 52.197115 20.870914 </gml:posList>
+              </gml:LinearRing>
+            </gml:exterior>
+          </gml:Polygon>
+        </ms:geom>
+        <ms:ID_BUDYNKU>146512_8.0907.224_BUD</ms:ID_BUDYNKU>
+        <ms:RODZAJ>m</ms:RODZAJ>
+        <ms:KONDYGNACJE_NADZIEMNE>4</ms:KONDYGNACJE_NADZIEMNE>
+        <ms:KONDYGNACJE_PODZIEMNE></ms:KONDYGNACJE_PODZIEMNE>
+      </ms:budynki>
+    </wfs:member>
+    <wfs:member>
+      <ms:budynki gml:id="budynki.146512_8.0907.165_BUD">
+        <gml:boundedBy>
+        	<gml:Envelope srsName="urn:ogc:def:crs:EPSG::4326">
+        		<gml:lowerCorner>52.196507 20.872205</gml:lowerCorner>
+        		<gml:upperCorner>52.197099 20.872590</gml:upperCorner>
+        	</gml:Envelope>
+        </gml:boundedBy>
+        <ms:geom>
+          <gml:Polygon gml:id="budynki.146512_8.0907.165_BUD.1" srsName="urn:ogc:def:crs:EPSG::4326">
+            <gml:exterior>
+              <gml:LinearRing>
+                <gml:posList srsDimension="2">52.197078 20.872230 52.197031 20.872248 52.197025 20.872206 52.197004 20.872215 52.197002 20.872205 52.196974 20.872215 52.196982 20.872267 52.196890 20.872301 52.196885 20.872261 52.196862 20.872269 52.196861 20.872259 52.196832 20.872269 52.196840 20.872321 52.196747 20.872357 52.196741 20.872315 52.196719 20.872323 52.196717 20.872313 52.196689 20.872324 52.196697 20.872376 52.196604 20.872411 52.196597 20.872359 52.196548 20.872378 52.196555 20.872429 52.196507 20.872448 52.196528 20.872590 52.197099 20.872372 52.197078 20.872230 </gml:posList>
+              </gml:LinearRing>
+            </gml:exterior>
+          </gml:Polygon>
+        </ms:geom>
+        <ms:ID_BUDYNKU>146512_8.0907.165_BUD</ms:ID_BUDYNKU>
+        <ms:RODZAJ>m</ms:RODZAJ>
+        <ms:KONDYGNACJE_NADZIEMNE>12</ms:KONDYGNACJE_NADZIEMNE>
+        <ms:KONDYGNACJE_PODZIEMNE></ms:KONDYGNACJE_PODZIEMNE>
+      </ms:budynki>
+    </wfs:member>
+    <wfs:member>
+      <ms:budynki gml:id="budynki.146512_8.0907.228_BUD">
+        <gml:boundedBy>
+        	<gml:Envelope srsName="urn:ogc:def:crs:EPSG::4326">
+        		<gml:lowerCorner>52.196563 20.871013</gml:lowerCorner>
+        		<gml:upperCorner>52.196628 20.871086</gml:upperCorner>
+        	</gml:Envelope>
+        </gml:boundedBy>
+        <ms:geom>
+          <gml:Polygon gml:id="budynki.146512_8.0907.228_BUD.1" srsName="urn:ogc:def:crs:EPSG::4326">
+            <gml:exterior>
+              <gml:LinearRing>
+                <gml:posList srsDimension="2">52.196621 20.871013 52.196563 20.871033 52.196570 20.871086 52.196614 20.871071 52.196628 20.871066 52.196621 20.871018 52.196621 20.871013 </gml:posList>
+              </gml:LinearRing>
+            </gml:exterior>
+          </gml:Polygon>
+        </ms:geom>
+        <ms:ID_BUDYNKU>146512_8.0907.228_BUD</ms:ID_BUDYNKU>
+        <ms:RODZAJ>i</ms:RODZAJ>
+        <ms:KONDYGNACJE_NADZIEMNE>1</ms:KONDYGNACJE_NADZIEMNE>
+        <ms:KONDYGNACJE_PODZIEMNE></ms:KONDYGNACJE_PODZIEMNE>
+      </ms:budynki>
+    </wfs:member>
+    <wfs:member>
+      <ms:budynki gml:id="budynki.146512_8.0907.225_BUD">
+        <gml:boundedBy>
+        	<gml:Envelope srsName="urn:ogc:def:crs:EPSG::4326">
+        		<gml:lowerCorner>52.196916 20.870528</gml:lowerCorner>
+        		<gml:upperCorner>52.197350 20.870923</gml:upperCorner>
+        	</gml:Envelope>
+        </gml:boundedBy>
+        <ms:geom>
+          <gml:Polygon gml:id="budynki.146512_8.0907.225_BUD.1" srsName="urn:ogc:def:crs:EPSG::4326">
+            <gml:exterior>
+              <gml:LinearRing>
+                <gml:posList srsDimension="2">52.197318 20.870607 52.197191 20.870655 52.197174 20.870528 52.196916 20.870624 52.196948 20.870844 52.197074 20.870799 52.197092 20.870923 52.197115 20.870914 52.197350 20.870829 52.197318 20.870607 </gml:posList>
+              </gml:LinearRing>
+            </gml:exterior>
+          </gml:Polygon>
+        </ms:geom>
+        <ms:ID_BUDYNKU>146512_8.0907.225_BUD</ms:ID_BUDYNKU>
+        <ms:RODZAJ>m</ms:RODZAJ>
+        <ms:KONDYGNACJE_NADZIEMNE>4</ms:KONDYGNACJE_NADZIEMNE>
+        <ms:KONDYGNACJE_PODZIEMNE></ms:KONDYGNACJE_PODZIEMNE>
+      </ms:budynki>
+    </wfs:member>
+</wfs:FeatureCollection>
+
