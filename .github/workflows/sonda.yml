@@ -1,0 +1,46 @@
+# Jednorazowe rozpoznanie źródeł danych o budynkach (EGiB WFS, OSM). Do usunięcia.
+name: Sonda danych o budynkach
+
+on:
+  push:
+    paths:
+      - .github/workflows/sonda.yml
+
+permissions:
+  contents: write
+
+jobs:
+  sonda:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Zapytania
+        run: |
+          mkdir -p dane-zrodlowe/sonda && cd dane-zrodlowe/sonda
+          W="https://mapy.geoportal.gov.pl/wss/service/PZGIK/EGIB/WFS/UslugaZbiorcza"
+          curl -sS -m 60 "$W?SERVICE=WFS&REQUEST=GetCapabilities" -o egib-cap.xml || true
+          curl -sS -m 60 "$W?SERVICE=WFS&VERSION=2.0.0&REQUEST=DescribeFeatureType&TYPENAMES=ms:budynki" -o egib-budynki-dft.xml || true
+          curl -sS -m 90 "$W?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=ms:budynki&COUNT=5&SRSNAME=EPSG:4326&BBOX=52.195,20.870,52.198,20.875,urn:ogc:def:crs:EPSG::4326" -o egib-budynki-probka.xml || true
+          curl -sS -m 60 "https://wfs.um.warszawa.pl/serwis?SERVICE=WFS&REQUEST=GetCapabilities" -o wawa-cap.xml || true
+          curl -sS -m 60 "http://wms2.um.warszawa.pl/geoserver/wfs/wfs?SERVICE=WFS&REQUEST=GetCapabilities" -o wawa-tarcza-cap.xml || true
+          Q='[out:json][timeout:120];area["name"="Ursus"]["admin_level"="9"]->.a;(way["building"](area.a););out tags;'
+          curl -sS -m 180 --data-urlencode "data=$Q" https://overpass-api.de/api/interpreter -o osm-budynki.json || true
+          python3 - <<'EOF'
+          import json, collections
+          try:
+              d = json.load(open('osm-budynki.json'))
+              c = collections.Counter(e['tags'].get('building') for e in d['elements'])
+              open('osm-podsumowanie.txt','w').write(f"razem {len(d['elements'])}\n" + "\n".join(f"{k}: {v}" for k, v in c.most_common(25)))
+          except Exception as e:
+              open('osm-podsumowanie.txt','w').write('błąd: ' + str(e))
+          EOF
+          rm -f osm-budynki.json
+          for f in *; do head -c 60000 "$f" > "$f.tmp" && mv "$f.tmp" "$f"; done
+          ls -la
+      - name: Zapisz
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add dane-zrodlowe/sonda
+          git commit -m "Sonda danych o budynkach" || true
+          git push
