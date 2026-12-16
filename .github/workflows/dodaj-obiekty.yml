@@ -1,0 +1,35 @@
+# Po każdej zmianie tabeli nowe-obiekty.csv: pobiera granice działek z ULDK,
+# dodaje/aktualizuje obiekty w data/obiekty.geojson i wpisuje nadane ID do tabeli.
+name: Dodaj obiekty z tabeli
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - nowe-obiekty.csv
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dane-mapy
+  cancel-in-progress: false
+
+jobs:
+  dodaj:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install shapely
+      - name: Przetwórz tabelę
+        run: python3 scripts/dodaj_z_tabeli.py nowe-obiekty.csv
+      - name: Zapisz zmiany
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add data/obiekty.geojson nowe-obiekty.csv
+          git diff --cached --quiet || git commit -m "Obiekty z tabeli"
+          git push

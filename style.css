@@ -1,0 +1,125 @@
+:root {
+  --zielen: #2e7d32;
+  --zielen-ciemna: #1b5e20;
+  --tlo: #ffffff;
+  --tekst: #1f2a22;
+  --szary: #66706a;
+  --linia: #e3e8e4;
+  --panel: 340px;
+  --jest: #2e7d32;
+  --powstaje: #1e88e5;
+  --bedzie: #f9a825;
+  --zablokowane: #78909c;
+  --nieznany: #9e9e9e;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--tekst);
+  display: flex;
+}
+#mapa { flex: 1; height: 100%; background: #eef1ee; }
+
+/* panel */
+#panel {
+  width: var(--panel); height: 100%; overflow-y: auto; background: var(--tlo);
+  border-right: 1px solid var(--linia); z-index: 1000; display: flex; flex-direction: column;
+}
+.naglowek { padding: 16px 18px 12px; background: var(--zielen); color: #fff; position: relative; }
+.naglowek h1 { margin: 0; font-size: 19px; line-height: 1.2; letter-spacing: -0.01em; }
+.autor { margin: 4px 0 0; font-size: 12.5px; opacity: 0.85; }
+.sekcja { padding: 12px 18px; border-bottom: 1px solid var(--linia); }
+.sekcja h2 {
+  margin: 0 0 8px; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--szary);
+  display: flex; justify-content: space-between; align-items: baseline;
+}
+.link-przycisk { border: 0; background: none; color: var(--zielen); cursor: pointer; font-size: 12px; text-transform: none; letter-spacing: 0; padding: 0; }
+.pomoc { margin: 6px 0 0; color: var(--szary); font-size: 12.5px; }
+
+input[type="search"], .szukaj-dzialki input {
+  width: 100%; padding: 8px 10px; border: 1px solid #cfd8d2; border-radius: 6px; font: inherit;
+}
+input[type="search"]:focus, .szukaj-dzialki input:focus { outline: 2px solid #a5d6a7; border-color: var(--zielen); }
+
+.wyniki { list-style: none; margin: 6px 0 0; padding: 0; border: 1px solid var(--linia); border-radius: 6px; max-height: 260px; overflow-y: auto; }
+.wyniki li { padding: 6px 10px; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+.wyniki li small { color: var(--szary); margin-left: auto; font-size: 11.5px; white-space: nowrap; }
+.wyniki li:hover { background: #f1f8f2; }
+.wyniki li.brak { color: var(--szary); cursor: default; }
+
+/* etapy */
+.etapy { display: flex; flex-wrap: wrap; gap: 6px; }
+.etap {
+  border: 1px solid #cfd8d2; background: #fff; border-radius: 999px; padding: 4px 10px 4px 8px; cursor: pointer;
+  font: inherit; font-size: 13px; display: inline-flex; align-items: center; gap: 6px; color: var(--szary);
+}
+.etap.aktywny { color: var(--tekst); border-color: #9fb3a6; background: #f6faf7; }
+.etap:not(.aktywny) .probka-etapu { opacity: 0.25; }
+.probka-etapu { width: 14px; height: 10px; border-radius: 2px; border: 2px solid currentColor; }
+.etap-jest .probka-etapu { background: var(--jest); border-color: var(--jest); }
+.etap-powstaje .probka-etapu { border: 2px dashed var(--powstaje); background: rgba(30,136,229,.3); }
+.etap-bedzie .probka-etapu { border: 2px dotted var(--bedzie); }
+.etap-zablokowane .probka-etapu { border: 2px dotted var(--zablokowane); }
+.etap-nieznany .probka-etapu { border: 2px dashed var(--nieznany); }
+.licznik { color: var(--szary); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.przelacznik { display: flex; gap: 8px; align-items: center; cursor: pointer; }
+.tu-bylo { margin-top: 10px; font-size: 13px; }
+
+/* warstwy */
+.sekcja-warstwy { flex: 1; }
+.grupa { margin-bottom: 10px; }
+.grupa-naglowek { display: flex; gap: 8px; align-items: center; cursor: pointer; padding: 2px 0; }
+.grupa ul { list-style: none; margin: 2px 0 0 22px; padding: 0; }
+.warstwa label { display: flex; align-items: center; gap: 8px; padding: 3px 0; cursor: pointer; }
+.nazwa-warstwy { flex: 1; }
+.probka { width: 16px; height: 12px; border-radius: 3px; flex: none; background: var(--kolor); opacity: 0.85; border: 1.5px solid var(--kolor); display: inline-block; }
+.probka-linia { height: 4px; border-radius: 2px; border: 0; }
+input[type="checkbox"] { accent-color: var(--zielen); margin: 0; }
+
+/* działki i podkład */
+.szukaj-dzialki { display: flex; gap: 6px; margin-top: 8px; }
+.szukaj-dzialki button, .podklady button {
+  border: 1px solid #cfd8d2; background: #fff; border-radius: 6px; padding: 6px 10px; cursor: pointer; font: inherit; font-size: 13px;
+}
+.szukaj-dzialki button { background: var(--zielen); color: #fff; border-color: var(--zielen); }
+.podklady { display: flex; gap: 6px; flex-wrap: wrap; }
+.podklady button.aktywny { background: #e8f5e9; border-color: var(--zielen); color: var(--zielen-ciemna); font-weight: 600; }
+
+.stopka { padding: 12px 18px 18px; font-size: 11.5px; color: var(--szary); }
+
+/* karta obiektu */
+.popup-obiekt .leaflet-popup-content { margin: 14px 16px; font-size: 13.5px; line-height: 1.45; }
+.popup-obiekt .leaflet-popup-content p { margin: 6px 0; }
+.karta h3 { margin: 2px 0 6px; font-size: 16.5px; line-height: 1.25; }
+.karta-warstwa { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--szary); text-transform: uppercase; letter-spacing: 0.04em; }
+.karta-status { margin-bottom: 6px; }
+.znacznik { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; color: #fff; background: var(--nieznany); }
+.znacznik.etap-jest { background: var(--jest); }
+.znacznik.etap-powstaje { background: var(--powstaje); }
+.znacznik.etap-bedzie { background: var(--bedzie); color: #3e2c00; }
+.znacznik.etap-zablokowane { background: var(--zablokowane); }
+.status-opis { color: var(--szary); font-size: 12.5px; }
+.tu-bylo-opis { background: #fbf6e6; border-left: 3px solid #b8860b; padding: 4px 8px; border-radius: 0 4px 4px 0; }
+.zdjecia { display: flex; gap: 6px; overflow-x: auto; margin: 8px 0; }
+.zdjecia img { height: 110px; border-radius: 4px; display: block; }
+.linki a, .karta a { color: var(--zielen-ciemna); }
+.historia ul { margin: 4px 0; padding-left: 18px; }
+.historia span { color: var(--szary); font-variant-numeric: tabular-nums; }
+.karta-stopka { display: flex; gap: 10px; align-items: center; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--linia); }
+.karta-stopka button { border: 1px solid #cfd8d2; background: #fff; border-radius: 5px; padding: 3px 8px; cursor: pointer; font: inherit; font-size: 12px; }
+.id { color: var(--szary); font-size: 11.5px; font-family: ui-monospace, Menlo, Consolas, monospace; margin-left: auto; }
+.leaflet-tooltip { font-size: 12.5px; }
+
+/* telefon */
+.tylko-mobile { display: none; }
+@media (max-width: 760px) {
+  #panel { position: fixed; inset: 0 auto 0 0; width: min(92vw, 360px); transform: translateX(-102%); transition: transform .2s ease; box-shadow: 4px 0 20px rgba(0,0,0,.18); }
+  #panel.otwarty { transform: none; }
+  .tylko-mobile { display: block; }
+  #otworz-panel {
+    position: fixed; top: 10px; left: 10px; z-index: 900; border: 0; border-radius: 8px; padding: 9px 14px;
+    background: var(--zielen); color: #fff; font: inherit; font-weight: 600; box-shadow: 0 2px 8px rgba(0,0,0,.25);
+  }
+  #zamknij-panel { position: absolute; top: 8px; right: 10px; border: 0; background: none; color: #fff; font-size: 26px; line-height: 1; cursor: pointer; }
+}

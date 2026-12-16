@@ -1,0 +1,59 @@
+{
+  "etapy": [
+    {"id": "jest", "nazwa": "Jest", "opis": "istniejące, gotowe"},
+    {"id": "powstaje", "nazwa": "Powstaje", "opis": "w budowie"},
+    {"id": "bedzie", "nazwa": "Będzie", "opis": "plany, wnioski, pozwolenia"},
+    {"id": "zablokowane", "nazwa": "Zablokowane", "opis": "wstrzymane, odrzucone"},
+    {"id": "nieznany", "nazwa": "Nie wiadomo", "opis": "status nieznany"}
+  ],
+  "statusy": {
+    "istniejace":    {"nazwa": "Istniejące",                  "etap": "jest"},
+    "w_budowie":     {"nazwa": "W budowie",                   "etap": "powstaje"},
+    "pnb":           {"nazwa": "Pozwolenie na budowę",        "etap": "bedzie"},
+    "wniosek_pnb":   {"nazwa": "Wniosek o pozwolenie",        "etap": "bedzie"},
+    "wz":            {"nazwa": "Wydane warunki zabudowy",     "etap": "bedzie"},
+    "wniosek_wz":    {"nazwa": "Wniosek o warunki zabudowy",  "etap": "bedzie"},
+    "przygotowanie": {"nazwa": "W przygotowaniu",             "etap": "bedzie"},
+    "planowane":     {"nazwa": "Planowane (MPZP, plany)",     "etap": "bedzie"},
+    "wstrzymane":    {"nazwa": "Wstrzymane",                  "etap": "zablokowane"},
+    "odrzucone":     {"nazwa": "Odmowa / wniosek odrzucony",  "etap": "zablokowane"},
+    "nieznany":      {"nazwa": "Nieznany",                    "etap": "nieznany"}
+  },
+  "grupy": [
+    {"id": "mieszkaniowe", "nazwa": "Zabudowa mieszkaniowa", "warstwy": [
+      {"id": "osiedla-istniejace",  "nazwa": "Osiedla istniejące",               "kolor": "#0D47A1"},
+      {"id": "osiedla-budowane",    "nazwa": "Osiedla w budowie",                "kolor": "#1E88E5"},
+      {"id": "osiedla-planowane",   "nazwa": "Osiedla planowane (WZ, PnB, MPZP)", "kolor": "#4FC3F7"},
+      {"id": "osiedla-zablokowane", "nazwa": "Osiedla zablokowane",              "kolor": "#78909C"},
+      {"id": "jednorodzinne",       "nazwa": "Zabudowa jednorodzinna",           "kolor": "#00897B"}
+    ]},
+    {"id": "spoleczne", "nazwa": "Usługi publiczne", "warstwy": [
+      {"id": "edukacja", "nazwa": "Edukacja (żłobki, przedszkola, szkoły)", "kolor": "#673AB7"},
+      {"id": "kultura",  "nazwa": "Kultura",                                "kolor": "#D81B60"},
+      {"id": "sport",    "nazwa": "Sport i rekreacja",                      "kolor": "#FF7043"},
+      {"id": "zdrowie",  "nazwa": "Zdrowie",                                "kolor": "#E53935"},
+      {"id": "urzedy",   "nazwa": "Urzędy, służby, instytucje",             "kolor": "#546E7A"},
+      {"id": "religia",  "nazwa": "Kościoły i cmentarze",                   "kolor": "#9E9D24"}
+    ]},
+    {"id": "zielen", "nazwa": "Zieleń i przestrzeń publiczna", "warstwy": [
+      {"id": "parki",        "nazwa": "Parki i tereny zieleni", "kolor": "#2E7D32"},
+      {"id": "skwery-place", "nazwa": "Skwery, place, pasaże",  "kolor": "#8BC34A"}
+    ]},
+    {"id": "gospodarka", "nazwa": "Handel, biura, przemysł", "warstwy": [
+      {"id": "handel-uslugi",  "nazwa": "Handel i usługi",         "kolor": "#F9A825"},
+      {"id": "biura-przemysl", "nazwa": "Biura, przemysł, energetyka", "kolor": "#8D6E63"}
+    ]},
+    {"id": "transport", "nazwa": "Transport", "warstwy": [
+      {"id": "drogi",       "nazwa": "Ulice i drogi",     "kolor": "#B71C1C", "grubosc": 5},
+      {"id": "kolej-metro", "nazwa": "Kolej i metro",     "kolor": "#37474F", "grubosc": 4},
+      {"id": "rowery",      "nazwa": "Drogi rowerowe",    "kolor": "#6D4C41", "grubosc": 3},
+      {"id": "parkingi",    "nazwa": "Parkingi i pętle",  "kolor": "#9E9E9E"}
+    ]},
+    {"id": "dziedzictwo", "nazwa": "Tu było", "warstwy": [
+      {"id": "historia", "nazwa": "Zabytki i miejsca historyczne", "kolor": "#B8860B"}
+    ]},
+    {"id": "inne", "nazwa": "Inne", "warstwy": [
+      {"id": "pozostale", "nazwa": "Pozostałe", "kolor": "#757575"}
+    ]}
+  ]
+}
