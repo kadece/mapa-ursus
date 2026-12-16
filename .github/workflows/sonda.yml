@@ -13,7 +13,7 @@ jobs:
   sonda:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Zapytania
         run: |
           mkdir -p dane-zrodlowe/sonda && cd dane-zrodlowe/sonda
@@ -43,4 +43,4 @@ jobs:
           git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
           git add dane-zrodlowe/sonda
           git commit -m "Sonda danych o budynkach" || true
-          git push
+          git pull --rebase --autostash && git push

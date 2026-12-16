@@ -364,8 +364,9 @@
       try { d = await uldk({ request: 'GetParcelById', id }); } catch { d = await uldk({ request: 'GetParcelByIdOrNr', id: q }); }
       komunikat('');
       if (!$('#dzialki-wl').checked) { $('#dzialki-wl').checked = true; dzialkiWms.addTo(mapa); }
+      zamknijPanelMobile();
+      mapa.fitBounds(dzialkaWarstwa.getBounds().isValid() ? L.geoJSON(d.geom).getBounds() : mapa.getBounds(), { maxZoom: 18, padding: [60, 60] });
       pokazDzialke(d);
-      mapa.fitBounds(dzialkaWarstwa.getBounds(), { maxZoom: 18, padding: [60, 60] });
     } catch (err) { komunikat('Nie znaleziono działki. Wpisz obręb i numer, np. 2-11-06 15.'); }
   });
 

@@ -179,7 +179,7 @@ def main():
     if not re.match(r"^https?://", str(zrodlo)):
         # zapis tabeli z nadanymi ID i ewentualnymi błędami
         wyj = io.StringIO()
-        wr = csv.DictWriter(wyj, fieldnames=KOLUMNY, delimiter=sep, extrasaction="ignore")
+        wr = csv.DictWriter(wyj, fieldnames=KOLUMNY, delimiter=sep, extrasaction="ignore", lineterminator="\n")
         wr.writeheader()
         for w in wiersze:
             wr.writerow({k: (w.get(k) or "") for k in KOLUMNY})
