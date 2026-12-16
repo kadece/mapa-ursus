@@ -106,6 +106,7 @@
     const o = { f, p, layer, linia, widoczny: false };
     obiekty.push(o);
     poId[p.id] = o;
+    (p.dawne_id || []).forEach((d) => { poId[d] = o; });   // stare linki po scaleniu obiektów
   });
 
   function nazwaObiektu(p) {
@@ -250,6 +251,7 @@
   function otworzObiekt(id, latlng, przybliz) {
     const o = poId[id];
     if (!o) return;
+    id = o.p.id;
     if (!o.widoczny) { o.layer.addTo(mapa); o.widoczny = true; }
     const b = o.layer.getBounds();
     if (przybliz) mapa.fitBounds(b, { maxZoom: 17, padding: [40, 40] });
