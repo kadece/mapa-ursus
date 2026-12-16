@@ -1,0 +1,1 @@
+Zmiana tego pliku uruchamia pobranie wyciągu OSM. 2026-12-16

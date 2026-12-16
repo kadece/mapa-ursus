@@ -1,0 +1,53 @@
+# Wyciąg z OpenStreetMap dla Ursusa (do porównania z mapą). Uruchamiany zmianą pliku dane-zrodlowe/osm.txt.
+name: Wyciąg OSM dla Ursusa
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - dane-zrodlowe/osm.txt
+
+permissions:
+  contents: write
+
+jobs:
+  osm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Narzędzia
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool
+      - name: Pobierz i wytnij
+        run: |
+          curl -fsSL -o /tmp/maz.pbf https://download.geofabrik.de/europe/poland/mazowieckie-latest.osm.pbf
+          osmium extract -b 20.835,52.178,20.925,52.216 /tmp/maz.pbf -o /tmp/ursus.pbf --overwrite
+          osmium tags-filter /tmp/ursus.pbf \
+            nwr/amenity=school,kindergarten,college,university,hospital,clinic,place_of_worship,library,community_centre,arts_centre,townhall,police,fire_station,marketplace,social_facility,childcare,theatre,cinema,nursing_home \
+            nwr/leisure=park,sports_centre,stadium,swimming_pool,garden,pitch,track,dog_park,playground \
+            nwr/landuse=residential,retail,commercial,industrial,cemetery,construction,religious,allotments \
+            nwr/shop=mall,supermarket,department_store,doityourself \
+            nwr/historic nwr/railway=station,halt nwr/building=school,kindergarten,church,public,hospital,retail,commercial,office,industrial \
+            -o /tmp/f.pbf --overwrite
+          osmium export /tmp/f.pbf -f geojsonseq -o /tmp/f.geojsonseq --overwrite -a type,id
+          python3 - <<'PY'
+          import json
+          out=[]
+          for line in open('/tmp/f.geojsonseq'):
+              line=line.strip().lstrip('\x1e')
+              if not line: continue
+              f=json.loads(line)
+              if f['geometry']['type'] not in ('Polygon','MultiPolygon','Point'): continue
+              t=f['properties']
+              if not t.get('name') and not t.get('amenity') in ('school','kindergarten'): continue
+              keep={k:v for k,v in t.items() if k in ('@type','@id','name','official_name','amenity','leisure','landuse','shop','historic','railway','building','residential','operator','addr:street','addr:housenumber','start_date','construction')}
+              out.append({'type':'Feature','properties':keep,'geometry':f['geometry']})
+          json.dump({'type':'FeatureCollection','features':out},open('dane-zrodlowe/osm-ursus.geojson','w'),ensure_ascii=False,separators=(',',':'))
+          print(len(out))
+          PY
+      - name: Zapisz
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add dane-zrodlowe/osm-ursus.geojson
+          git commit -m "Wyciąg OSM dla Ursusa" || true
+          git pull --rebase --autostash && git push
