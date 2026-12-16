@@ -12,8 +12,8 @@
 
   // ---------- dane ----------
   const [cfg, dane] = await Promise.all([
-    fetch('data/warstwy.json').then((r) => r.json()),
-    fetch('data/obiekty.geojson').then((r) => r.json()),
+    fetch('data/warstwy.json', { cache: 'no-cache' }).then((r) => r.json()),
+    fetch('data/obiekty.geojson', { cache: 'no-cache' }).then((r) => r.json()),
   ]);
   const warstwy = {};
   cfg.grupy.forEach((g) => g.warstwy.forEach((w) => { warstwy[w.id] = { ...w, grupa: g.id }; }));
