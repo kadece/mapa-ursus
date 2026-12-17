@@ -27,7 +27,7 @@ narysuje obiekt i wpisze do tabeli nadane ID.
 Nowe warstwy dopisuje się w [`data/warstwy.json`](data/warstwy.json).
 
 **Statusy:** `istniejace`, `w_budowie`, `pnb`, `wniosek_pnb`, `wz`, `wniosek_wz`, `przygotowanie`,
-`planowane`, `wstrzymane`, `odrzucone`, `nieznany`.
+`planowane`, `wstrzymane`, `odrzucone`, `anulowane`, `nieznany`.
 
 Link do konkretnego obiektu: `…/#UR-0123`.
 
