@@ -1,0 +1,49 @@
+# Jednorazowy wyciąg OSM (ulice, budynki, granica Gołąbek) do mapowania zabudowy jednorodzinnej.
+name: Wyciąg OSM Gołąbki
+on:
+  push:
+    paths:
+      - .github/workflows/osm-golabki.yml
+permissions:
+  contents: write
+jobs:
+  osm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool
+      - run: |
+          curl -fsSL -o /tmp/maz.pbf https://download.geofabrik.de/europe/poland/mazowieckie-latest.osm.pbf
+          osmium extract -b 20.835,52.190,20.885,52.218 /tmp/maz.pbf -o /tmp/g.pbf --overwrite -s smart
+          mkdir -p dane-zrodlowe/golabki
+          osmium tags-filter /tmp/g.pbf w/highway -o /tmp/hw.pbf --overwrite
+          osmium export /tmp/hw.pbf -f geojsonseq -o /tmp/hw.seq --overwrite
+          osmium tags-filter /tmp/g.pbf w/building r/building -o /tmp/b.pbf --overwrite
+          osmium export /tmp/b.pbf -f geojsonseq -o /tmp/b.seq --overwrite
+          osmium tags-filter /tmp/g.pbf r/boundary=administrative w/railway w/waterway nwr/landuse -o /tmp/r.pbf --overwrite
+          osmium export /tmp/r.pbf -f geojsonseq -o /tmp/r.seq --overwrite
+          python3 - <<'PY'
+          import json
+          def rd(p, keep):
+              out=[]
+              for l in open(p):
+                  l=l.strip().lstrip('\x1e')
+                  if not l: continue
+                  f=json.loads(l); t=f['properties']
+                  f['properties']={k:v for k,v in t.items() if k in keep}
+                  out.append(f)
+              return out
+          hw=[f for f in rd('/tmp/hw.seq',('highway','name','service')) if f['geometry']['type']=='LineString']
+          b=[f for f in rd('/tmp/b.seq',('building','building:levels','addr:street','addr:housenumber','name')) if f['geometry']['type'] in('Polygon','MultiPolygon')]
+          r=[f for f in rd('/tmp/r.seq',('boundary','admin_level','name','railway','waterway','landuse')) if f['geometry']['type'] in('Polygon','MultiPolygon','LineString')]
+          r=[f for f in r if f['properties'].get('boundary')!='administrative' or f['properties'].get('name') in ('Gołąbki','Ursus','Szamoty','Niedźwiadek','Czechowice','Skorosze')]
+          for n,d in (('ulice',hw),('budynki',b),('inne',r)):
+              json.dump({'type':'FeatureCollection','features':d},open(f'dane-zrodlowe/golabki/{n}.geojson','w'),ensure_ascii=False,separators=(',',':'))
+              print(n,len(d))
+          PY
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add dane-zrodlowe/golabki
+          git commit -m "Wyciąg OSM Gołąbki" || true
+          git pull --rebase --autostash && git push
