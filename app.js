@@ -1,4 +1,4 @@
-/* Mapa „Ursus – tu było, tu będzie” — Bezpieczny i Zielony Ursus */
+/* Mapa „Ursus – Mapa Inwestycji” */
 (async function () {
   'use strict';
 
