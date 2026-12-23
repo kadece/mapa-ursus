@@ -26,6 +26,36 @@
   L.control.zoom({ position: 'topright' }).addTo(mapa);
   L.control.scale({ imperial: false, position: 'bottomright' }).addTo(mapa);
 
+
+  // Obrys ponad inwestycjami, bez przechwytywania kliknięć.
+  const paneGranicy = mapa.createPane('granicaUrsusa');
+  paneGranicy.style.zIndex = '450';
+  paneGranicy.style.pointerEvents = 'none';
+  const granica = L.layerGroup().addTo(mapa);
+  const wlacznik = $('#granica-ursus');
+  if (wlacznik) {
+    const pokazGranice = () => wlacznik.checked ? granica.addTo(mapa) : granica.remove();
+    wlacznik.addEventListener('change', pokazGranice);
+    pokazGranice();
+  }
+  fetch('data/ursus.geojson', { cache: 'no-cache' })
+    .then((r) => {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    })
+    .then((obrys) => {
+      const opcje = { pane: 'granicaUrsusa', interactive: false, fill: false, smoothFactor: 0.5 };
+      L.geoJSON(obrys, { ...opcje, color: '#fff', weight: 5, opacity: 0.75 }).addTo(granica);
+      L.geoJSON(obrys, {
+        ...opcje, color: '#24344b', weight: 2.5, dashArray: '9 6', opacity: 0.95,
+        attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+      }).addTo(granica);
+    })
+    .catch((err) => {
+      if (wlacznik) { wlacznik.checked = false; wlacznik.disabled = true; }
+      console.warn('Nie udało się pobrać granicy Ursusa', err);
+    });
+
   const podklady = {
     jasny: {
       nazwa: 'Jasny',
