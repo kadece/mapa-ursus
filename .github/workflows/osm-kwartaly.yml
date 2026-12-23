@@ -1,0 +1,54 @@
+# Ulice, budynki i granice z OSM dla całego Ursusa (do wyznaczania kwartałów zabudowy).
+# Uruchamiany zmianą pliku dane-zrodlowe/kwartaly/uruchom.txt.
+name: OSM do kwartałów
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - dane-zrodlowe/kwartaly/uruchom.txt
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dane-mapy
+  cancel-in-progress: false
+
+jobs:
+  osm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Narzędzia
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool
+      - name: Pobierz i wytnij
+        run: |
+          curl -fsSL -o /tmp/maz.pbf https://download.geofabrik.de/europe/poland/mazowieckie-latest.osm.pbf
+          osmium extract -b 20.835,52.175,20.93,52.218 -s smart /tmp/maz.pbf -o /tmp/u.pbf --overwrite
+          osmium tags-filter /tmp/u.pbf w/highway w/railway=rail -o /tmp/ulice.pbf --overwrite
+          osmium tags-filter /tmp/u.pbf nwr/building -o /tmp/bud.pbf --overwrite
+          osmium tags-filter /tmp/u.pbf r/boundary=administrative r/place wr/landuse=residential,allotments,cemetery,industrial,commercial,retail,construction wr/leisure=park,garden -o /tmp/inne.pbf --overwrite
+          mkdir -p dane-zrodlowe/kwartaly
+          for n in ulice bud inne; do osmium export /tmp/$n.pbf -f geojsonseq -o /tmp/$n.seq --overwrite -a type,id; done
+          python3 - <<'PY'
+          import json
+          KEEP=('@type','@id','name','highway','railway','building','boundary','admin_level','place','landuse','leisure','service','area','addr:street','addr:housenumber','building:levels')
+          for src,dst,typy in (('ulice','ulice',('LineString','MultiLineString')),('bud','budynki',('Polygon','MultiPolygon')),('inne','inne',('Polygon','MultiPolygon','LineString'))):
+              out=[]
+              for line in open(f'/tmp/{src}.seq'):
+                  line=line.strip().lstrip('\x1e')
+                  if not line: continue
+                  f=json.loads(line)
+                  if f['geometry']['type'] not in typy: continue
+                  out.append({'type':'Feature','properties':{k:v for k,v in f['properties'].items() if k in KEEP},'geometry':f['geometry']})
+              json.dump({'type':'FeatureCollection','features':out},open(f'dane-zrodlowe/kwartaly/{dst}.geojson','w'),ensure_ascii=False,separators=(',',':'))
+              print(dst,len(out))
+          PY
+      - name: Zapisz
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add dane-zrodlowe/kwartaly
+          git commit -m "OSM do kwartałów (cały Ursus)" || true
+          git pull --rebase --autostash && git push
