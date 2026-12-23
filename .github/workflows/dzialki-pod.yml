@@ -1,0 +1,33 @@
+# Zbiera z ULDK działki pod obiektami z listy dane-zrodlowe/dzialki-pod/lista.txt
+name: Działki pod obiektami
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - dane-zrodlowe/dzialki-pod/lista.txt
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dane-mapy
+  cancel-in-progress: false
+
+jobs:
+  dzialki:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install shapely
+      - run: python3 scripts/dzialki_pod_obiektami.py
+      - name: Zapisz
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add dane-zrodlowe/dzialki-pod/wynik.json
+          git commit -m "Działki pod obiektami (ULDK)" || true
+          git pull --rebase --autostash && git push
