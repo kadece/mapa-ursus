@@ -1,0 +1,7 @@
+# <plik> <URL> — obrazy pobierane przez workflow "Pobierz obrazy z listy"
+UR-0082-wiz.jpg https://robyg.pl/images/webpage/skorosze-concept-9387-original-0-1.jpg
+UR-0518-wiz1.jpg https://amdevelopment.eu/wp-content/uploads/2026/05/widok-z-lotu-ptaka.webp
+UR-0518-wiz2.jpg https://amdevelopment.eu/wp-content/uploads/2026/05/widok-elewacja-frontowa.webp
+UR-0518-wiz3.jpg https://amdevelopment.eu/wp-content/uploads/2026/05/widok-elewacja-frontowa-_przyblizony-1.webp
+UR-0518-wiz4.jpg https://amdevelopment.eu/wp-content/uploads/2026/05/widok-elewacja-frontowa-_wejscie.webp
+UR-0518-wiz5.jpg https://amdevelopment.eu/wp-content/uploads/2026/05/widok-elewacja-ogrodowa.webp

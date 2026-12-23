@@ -1,0 +1,34 @@
+# Pobiera wizualizacje i zdjęcia z listy dane-zrodlowe/zdjecia-do-pobrania.txt
+name: Pobierz obrazy z listy
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - dane-zrodlowe/zdjecia-do-pobrania.txt
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dane-mapy
+  cancel-in-progress: false
+
+jobs:
+  obrazy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - name: Pobierz
+        run: python3 scripts/pobierz_obrazy.py
+      - name: Zapisz zmiany
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add zdjecia data/obiekty.geojson
+          git diff --cached --quiet || git commit -m "Obrazy pobrane z listy"
+          git pull --rebase --autostash && git push
