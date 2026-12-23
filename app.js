@@ -259,10 +259,16 @@
     if (p.inwestor) h += `<p><b>Inwestor:</b> ${esc(p.inwestor)}</p>`;
     if (p.terminy) h += `<p><b>Terminy:</b> ${esc(p.terminy)}</p>`;
     if (p.tu_bylo) h += `<p class="tu-bylo-opis"><b>Tu było:</b> ${esc(p.tu_bylo)}</p>`;
+    if (p.adres) h += `<p><b>${esc(p.adres)}</b></p>`;
     if (p.opis) h += `<p>${autolinki(p.opis)}</p>`;
     if (p.zdjecia && p.zdjecia.length) {
       h += '<div class="zdjecia">' + p.zdjecia.map((u) =>
         `<a href="${esc(miniatura(u, 1600))}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(miniatura(u, 400))}" alt=""></a>`).join('') + '</div>';
+    }
+    if (p.adres) {
+      const inne = obiekty.filter((o) => o.p.id !== p.id && o.p.adres === p.adres);
+      if (inne.length) h += '<p>Pod tym samym adresem<br>' + inne.map(({ p: inny }) =>
+        `<a href="#${esc(inny.id)}">${esc(nazwaObiektu(inny))}</a>`).join('<br>') + '</p>';
     }
     const linki = (p.linki || []).filter((u) => /^https?:/.test(u) && !(p.opis || '').includes(u));
     if (linki.length) h += '<p class="linki">' + linki.map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(domena(u))}</a>`).join(' · ') + '</p>';
@@ -306,7 +312,7 @@
     const q = norm(szukaj.value.trim());
     wyniki.innerHTML = '';
     if (q.length < 2) { wyniki.hidden = true; return; }
-    const traf = obiekty.filter((o) => norm([o.p.nazwa, o.p.inwestor, o.p.opis, o.p.tu_bylo, o.p.id].join(' ')).includes(q)).slice(0, 12);
+    const traf = obiekty.filter((o) => norm([o.p.nazwa, o.p.adres, o.p.inwestor, o.p.opis, o.p.tu_bylo, o.p.id].join(' ')).includes(q)).slice(0, 12);
     traf.forEach((o) => {
       const li = document.createElement('li');
       const w = warstwy[o.p.warstwa] || {};
