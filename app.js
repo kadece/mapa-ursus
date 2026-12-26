@@ -417,6 +417,38 @@
   // ---------- start ----------
   $('#aktualizacja').textContent = `Obiektów na mapie: ${obiekty.length}.`;
   odswiez();
+
+  // ---- Rejestr zmian (data/zmiany.json, ostatnie 60 dni) ----
+  const fmtData = (d) => new Date(d + 'T12:00:00').toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' });
+  let rejestrWczytany = false;
+  $('#rejestr').addEventListener('toggle', async (e) => {
+    if (!e.target.open || rejestrWczytany) return;
+    rejestrWczytany = true;
+    const el = $('#zmiany');
+    try {
+      const r = await (await fetch('data/zmiany.json', { cache: 'no-cache' })).json();
+      if (!r.wpisy.length) { el.innerHTML = '<p class="pomoc">Brak zmian w ostatnich 60 dniach.</p>'; return; }
+      let h = '', dzien = '';
+      r.wpisy.forEach((w) => {
+        if (w.data !== dzien) { dzien = w.data; h += `<h3 class="zmiany-dzien">${fmtData(w.data)}</h3>`; }
+        const l = w.liczby, licz = [l.dodano && `+${l.dodano}`, l.zmieniono && `~${l.zmieniono}`, l['usunięto'] && `−${l['usunięto']}`].filter(Boolean).join(' ');
+        h += `<div class="zmiana"><div class="zmiana-opis">${esc(w.opis)} <span class="zmiana-licz">${licz}</span></div>`;
+        if (w.zmiany) {
+          h += '<ul>' + w.zmiany.map((z) => {
+            const nazwa = esc(z.nazwa || z.id), pola = z.pola ? ` <span class="zmiana-pola">(${esc(z.pola.join(', '))})</span>` : '';
+            const link = z.typ !== 'usunięto' && poId[z.id] ? `<a href="#${z.id}">${nazwa}</a>` : `<s>${nazwa}</s>`;
+            return `<li class="typ-${z.typ === 'usunięto' ? 'usuniete' : z.typ}"><span class="zmiana-typ">${z.typ}</span> ${link}${pola}</li>`;
+          }).join('') + '</ul>';
+        }
+        h += '</div>';
+      });
+      el.innerHTML = h;
+    } catch (err) {
+      el.innerHTML = '<p class="pomoc">Nie udało się wczytać rejestru zmian.</p>';
+      rejestrWczytany = false;
+    }
+  });
+
   const hash = location.hash.slice(1);
   if (poId[hash]) otworzObiekt(hash, null, true);
   window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (poId[h] && h !== otwartyId) otworzObiekt(h, null, true); });

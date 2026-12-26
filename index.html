@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
   <aside id="panel" aria-label="Warstwy i filtry">
@@ -54,6 +54,11 @@
       <div id="podklady" class="podklady"></div>
     </div>
 
+    <details class="sekcja rejestr" id="rejestr">
+      <summary><h2>Rejestr zmian <span class="pomoc-inline">ostatnie 60 dni</span></h2></summary>
+      <div id="zmiany" class="zmiany"><p class="pomoc">Wczytywanie…</p></div>
+    </details>
+
     <footer class="stopka">
       Dane obiektów: Bezpieczny i Zielony Ursus. Działki: GUGiK (KIEG, ULDK).
       Podkład: © autorzy OpenStreetMap, GUGiK.
@@ -65,6 +70,6 @@
   <main id="mapa" aria-label="Mapa"></main>
 
   <script src="vendor/leaflet/leaflet.js"></script>
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>

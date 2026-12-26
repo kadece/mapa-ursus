@@ -1,0 +1,33 @@
+# Odświeża rejestr zmian (data/zmiany.json) po każdej zmianie danych i raz dziennie.
+name: Rejestr zmian
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * *"
+  push:
+    paths:
+      - data/obiekty.geojson
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dane-mapy
+  cancel-in-progress: false
+
+jobs:
+  rejestr:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - run: python3 scripts/rejestr_zmian.py
+      - name: Zapisz
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add data/zmiany.json
+          git diff --cached --quiet || git commit -m "Rejestr zmian"
+          git pull --rebase --autostash && git push
