@@ -80,11 +80,23 @@ input[type="search"]:focus, .szukaj-dzialki input:focus { outline: 2px solid #9c
 input[type="checkbox"] { accent-color: var(--zielen); margin: 0; }
 
 /* działki i podkład */
+#wybor-dzialek {
+  position: absolute; bottom: 46px; left: 50%; transform: translateX(-50%); z-index: 800;
+  width: max-content; max-width: calc(100% - 16px); padding: 6px 8px; border-radius: 6px;
+  background: #fff; box-shadow: 0 1px 5px #14202b40; cursor: default; font: 13px/1.4 Inter, system-ui, sans-serif;
+}
+.akcje-dzialek { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.akcje-dzialek .przelacznik { padding: 6px 4px; gap: 5px; }
+.akcje-dzialek button:disabled { opacity: .55; cursor: default; }
+#stan-dzialek:not(:empty) { text-align: center; margin-top: 4px; }
+@media (pointer: coarse) {
+  .akcje-dzialek > * { min-height: 40px; }
+}
 .szukaj-dzialki { display: flex; gap: 6px; margin-top: 8px; }
-.szukaj-dzialki button, .podklady button {
+.szukaj-dzialki button, .podklady button, .akcje-dzialek button {
   border: 1px solid #cfd9e2; background: #fff; border-radius: 4px; padding: 6px 10px; cursor: pointer; font: inherit; font-size: 13px;
 }
-.szukaj-dzialki button { background: var(--zielen); color: #fff; border-color: var(--zielen); }
+.szukaj-dzialki button, #kopiuj-dzialki { background: var(--zielen); color: #fff; border-color: var(--zielen); }
 .podklady { display: flex; gap: 6px; flex-wrap: wrap; }
 .podklady button.aktywny { background: #e6f1f9; border-color: var(--zielen); color: var(--zielen-ciemna); font-weight: 600; }
 
